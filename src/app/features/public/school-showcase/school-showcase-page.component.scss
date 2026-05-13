@@ -1,0 +1,400 @@
+:host {
+  display: block;
+}
+
+.school-page {
+  background: linear-gradient(180deg, var(--surface-muted), transparent 16rem);
+}
+
+.section-copy {
+  max-width: 48rem;
+}
+
+.showcase-hero {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.hero-story-card,
+.hero-campus-card,
+.school-journey-shell,
+.module-intro-card,
+.module-card,
+.school-card,
+.security-main-card,
+.fit-card,
+.outreach-card,
+.form-card {
+  height: 100%;
+}
+
+.hero-story-card {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.academic-flow {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.flow-step,
+.campus-stat,
+.operation-card,
+.journey-card,
+.school-logo-wrap,
+.security-card,
+.implementation-step {
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  box-shadow: var(--surface-highlight);
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.flow-index,
+.journey-number,
+.step-count {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.hero-campus-card,
+.module-intro-card,
+.outreach-card {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface-muted));
+}
+
+.campus-stat-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.campus-stat {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.campus-value {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.operations-board {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.operation-card {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 112px;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.operation-card p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.operation-card strong {
+  line-height: 1.35;
+}
+
+.operation-card-wide {
+  background: var(--showcase-emphasis-surface);
+  color: var(--showcase-emphasis-text);
+  border-color: var(--showcase-emphasis-border);
+  box-shadow: var(--showcase-emphasis-shadow);
+}
+
+.operation-card-wide .operation-label {
+  color: var(--showcase-emphasis-muted-text);
+}
+
+.operation-card-wide strong {
+  color: var(--showcase-emphasis-text);
+}
+
+.operation-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.signal-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.signal-strip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.school-journey-shell {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.journey-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.journey-card {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.feature-grid,
+.module-grid,
+.school-grid,
+.security-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.academic-feature-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.card-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.feature-number {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.module-shelf {
+  display: grid;
+  gap: 1rem;
+}
+
+.module-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.module-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 1.35rem;
+}
+
+.module-index {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+}
+
+.school-card {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.school-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 1.9rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.school-logo-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.school-logo-wrap img {
+  max-height: 120px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.security-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.security-main-card {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.security-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.fit-card {
+  background: var(--showcase-emphasis-surface);
+  color: var(--showcase-emphasis-text);
+  border-color: var(--showcase-emphasis-border);
+  box-shadow: var(--showcase-emphasis-shadow);
+}
+
+.fit-card .eyebrow,
+.fit-card .body-copy {
+  color: var(--showcase-emphasis-muted-text);
+}
+
+.fit-card .standard-item {
+  color: var(--showcase-emphasis-text);
+  border-color: var(--showcase-emphasis-panel-border);
+  background: var(--showcase-emphasis-panel-bg);
+}
+
+.standards-list {
+  gap: 0.75rem;
+}
+
+.standard-item {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--accent-panel-border);
+  background: var(--accent-panel-bg);
+  font-weight: 600;
+  line-height: 1.55;
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+}
+
+.contact-grid {
+  align-items: stretch;
+}
+
+.implementation-steps,
+.highlight-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.implementation-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.highlight-item {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  font-weight: 700;
+}
+
+.success-message {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+}
+
+@media (min-width: 720px) {
+  .showcase-hero {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .campus-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .operations-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .operation-card-wide {
+    grid-column: 1 / -1;
+  }
+
+  .journey-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .security-layout {
+    grid-template-columns: 1.12fr 0.88fr;
+    align-items: stretch;
+  }
+}

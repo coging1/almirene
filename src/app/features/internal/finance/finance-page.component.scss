@@ -1,0 +1,48 @@
+.page-head {
+  display: grid;
+  gap: 1rem;
+}
+
+.page-actions {
+  align-self: start;
+}
+
+.success-message {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.finance-grid {
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  align-items: start;
+}
+
+.mini-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mini-metric {
+  padding: 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mini-metric strong {
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 720px) {
+  .page-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .finance-grid {
+    grid-template-columns: 1fr;
+  }
+}

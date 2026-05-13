@@ -1,0 +1,153 @@
+<section class="stack-lg">
+  <div class="page-head">
+    <div class="stack-sm">
+      <p class="eyebrow">Tickets</p>
+      <h2>Client support and change requests</h2>
+      <p class="body-copy">
+        Keep the support queue focused and simple. Create tickets from a modal, then manage ticket
+        status from the current queue while the future backend API is still under development.
+      </p>
+    </div>
+
+    <div class="btn-row page-actions">
+      <button class="btn btn-primary" type="button" (click)="openModal()">Create ticket</button>
+    </div>
+  </div>
+
+  @if (message()) {
+    <p class="success-message">{{ message() }}</p>
+  }
+
+  <div class="grid-4">
+    <article class="surface-card metric-card">
+      <span class="metric-label">Open tickets</span>
+      <strong class="metric-value">{{ ticketStore.openCount() }}</strong>
+      <span class="helper-text">Active queue excluding resolved or closed items</span>
+    </article>
+    <article class="surface-card metric-card">
+      <span class="metric-label">New</span>
+      <strong class="metric-value">{{ newCount() }}</strong>
+      <span class="helper-text">Fresh requests waiting for triage</span>
+    </article>
+    <article class="surface-card metric-card">
+      <span class="metric-label">Waiting on client</span>
+      <strong class="metric-value">{{ waitingCount() }}</strong>
+      <span class="helper-text">Pending updates or approvals from the client side</span>
+    </article>
+    <article class="surface-card metric-card">
+      <span class="metric-label">Resolved / closed</span>
+      <strong class="metric-value">{{ resolvedCount() }}</strong>
+      <span class="helper-text">Delivered or fully completed support items</span>
+    </article>
+  </div>
+
+  <article class="surface-card panel stack-lg">
+    <div class="stack-sm">
+      <p class="eyebrow">Ticket list</p>
+      <h3>Current support queue</h3>
+    </div>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket</th>
+            <th>Client</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Contact</th>
+            <th>Opened</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ticket of ticketStore.tickets(); track ticket.id) {
+            <tr>
+              <td>
+                <strong>{{ ticket.ticketNo }}</strong>
+                <div class="helper-text">{{ ticket.subject }}</div>
+              </td>
+              <td>{{ ticket.clientName }}</td>
+              <td><span class="status-pill status-new">{{ ticket.priority }}</span></td>
+              <td>
+                <select [value]="ticket.status" (change)="updateStatus(ticket.id, $any($event.target).value)">
+                  @for (status of statuses; track status) {
+                    <option [value]="status">{{ status }}</option>
+                  }
+                </select>
+              </td>
+              <td>{{ ticket.owner }}</td>
+              <td>
+                <div>{{ ticket.contactEmail }}</div>
+                <div class="helper-text">{{ ticket.description }}</div>
+              </td>
+              <td>{{ ticket.openedAt | date:'medium' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<alm-shared-modal
+  [open]="modalOpen()"
+  title="Create ticket"
+  description="Use this quick form for support requests, change requests, and client follow-ups."
+  (closed)="closeModal()"
+>
+  <form class="stack-lg" [formGroup]="ticketForm" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="ticket-client">Client</label>
+      <input
+        id="ticket-client"
+        list="ticket-client-list"
+        type="text"
+        formControlName="clientName"
+        placeholder="Client organization"
+        (change)="autofillClientDetails($any($event.target).value)"
+      />
+      <datalist id="ticket-client-list">
+        @for (clientName of clientSuggestions(); track clientName) {
+          <option [value]="clientName"></option>
+        }
+      </datalist>
+    </div>
+
+    <div class="field">
+      <label for="ticket-subject">Subject</label>
+      <input id="ticket-subject" type="text" formControlName="subject" placeholder="Short ticket summary" />
+    </div>
+
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="ticket-priority">Priority</label>
+        <select id="ticket-priority" formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ priority }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ticket-owner">Owner</label>
+        <input id="ticket-owner" type="text" formControlName="owner" placeholder="Assigned owner" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ticket-email">Client email</label>
+      <input id="ticket-email" type="email" formControlName="contactEmail" placeholder="contact@example.com" />
+    </div>
+
+    <div class="field">
+      <label for="ticket-description">Description</label>
+      <textarea id="ticket-description" formControlName="description" placeholder="Describe the request, issue, or expected change."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" type="button" (click)="closeModal()">Cancel</button>
+      <button class="btn btn-primary" type="submit">Create ticket</button>
+    </div>
+  </form>
+</alm-shared-modal>

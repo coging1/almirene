@@ -1,0 +1,70 @@
+<section class="stack-lg">
+  <div class="stack-sm">
+    <p class="eyebrow">Inquiries</p>
+    <h2>Messages captured from public pages</h2>
+    <p class="body-copy">Landing page and school showcase forms both feed this development queue.</p>
+  </div>
+
+  <div class="grid-3">
+    <article class="surface-card metric-card">
+      <span class="metric-label">Total inquiries</span>
+      <strong class="metric-value">{{ inquiryStore.inquiries().length }}</strong>
+    </article>
+    <article class="surface-card metric-card">
+      <span class="metric-label">Landing page</span>
+      <strong class="metric-value">{{ landingCount() }}</strong>
+    </article>
+    <article class="surface-card metric-card">
+      <span class="metric-label">School showcase</span>
+      <strong class="metric-value">{{ showcaseCount() }}</strong>
+    </article>
+  </div>
+
+  <article class="surface-card panel stack-lg">
+    <div class="stack-sm">
+      <p class="eyebrow">Inquiry queue</p>
+      <h3>Review and update statuses</h3>
+    </div>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>Submitted</th>
+            <th>Source</th>
+            <th>Name</th>
+            <th>Organization</th>
+            <th>Type</th>
+            <th>Message</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inquiry of inquiryStore.inquiries(); track inquiry.id) {
+            <tr>
+              <td>{{ inquiry.submittedAt | date:'medium' }}</td>
+              <td><span class="status-pill status-new">{{ inquiry.sourcePage }}</span></td>
+              <td>
+                <strong>{{ inquiry.name }}</strong>
+                <div class="helper-text">{{ inquiry.email }}</div>
+              </td>
+              <td>
+                <div>{{ inquiry.organization || '—' }}</div>
+                <div class="helper-text">{{ inquiry.phone || 'No phone provided' }}</div>
+              </td>
+              <td>{{ inquiry.inquiryType }}</td>
+              <td>{{ inquiry.message }}</td>
+              <td>
+                <select [value]="inquiry.status" (change)="updateStatus(inquiry.id, $any($event.target).value)">
+                  @for (status of statuses; track status) {
+                    <option [value]="status">{{ status }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>

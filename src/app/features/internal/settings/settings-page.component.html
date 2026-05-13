@@ -1,0 +1,330 @@
+<section class="stack-lg">
+  <div class="stack-sm">
+    <p class="eyebrow">Settings</p>
+    <h2>Customize brand, landing copy, and showcase content</h2>
+    <p class="body-copy">Use this module for public-site copy, brand information, and showcase content. SaaS cards shown on the landing page are now managed from the separate <strong>Our SaaS</strong> module.</p>
+  </div>
+
+  <article class="surface-card panel stack-lg sticky-actions">
+    <div class="stack-sm">
+      <h3>Actions</h3>
+      <p class="helper-text">These controls update the public landing page and school showcase content stored in browser storage for development. Open the public pages in another tab to verify changes.</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" (click)="save()">Save settings</button>
+      <button class="btn btn-secondary" type="button" (click)="reloadSaved()">Reload last saved</button>
+      <button class="btn btn-ghost" type="button" (click)="resetToDefaults()">Restore defaults</button>
+      <a class="btn btn-secondary" href="/" target="_blank" rel="noopener noreferrer">Open landing page</a>
+      <a class="btn btn-secondary" href="/school-management-system" target="_blank" rel="noopener noreferrer">Open showcase page</a>
+    </div>
+
+    @if (message()) {
+      <p class="info-message">{{ message() }}</p>
+    }
+  </article>
+
+  <form class="stack-lg" [formGroup]="form" novalidate>
+    <article class="surface-card panel stack-lg" formGroupName="brand">
+      <div class="stack-sm">
+        <p class="eyebrow">Brand</p>
+        <h3>About us and company identity</h3>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="brand-name">Company name</label>
+          <input id="brand-name" type="text" formControlName="companyName" />
+        </div>
+        <div class="field">
+          <label for="brand-motto">Motto</label>
+          <input id="brand-motto" type="text" formControlName="motto" />
+        </div>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="brand-email">Public email</label>
+          <input id="brand-email" type="email" formControlName="email" />
+        </div>
+        <div class="field">
+          <label for="brand-hours">Business hours</label>
+          <input id="brand-hours" type="text" formControlName="businessHours" />
+        </div>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="brand-facebook">Facebook URL</label>
+          <input id="brand-facebook" type="url" formControlName="facebookUrl" />
+        </div>
+        <div class="field">
+          <label for="brand-instagram">Instagram URL</label>
+          <input id="brand-instagram" type="url" formControlName="instagramUrl" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="brand-mission">Mission</label>
+        <textarea id="brand-mission" formControlName="mission"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="brand-vision">Vision</label>
+        <textarea id="brand-vision" formControlName="vision"></textarea>
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="landing">
+      <div class="stack-sm">
+        <p class="eyebrow">Landing page</p>
+        <h3>Hero, contact, and inquiry copy</h3>
+      </div>
+
+      <div class="field">
+        <label for="landing-hero-title">Hero title</label>
+        <input id="landing-hero-title" type="text" formControlName="heroTitle" />
+      </div>
+
+      <div class="field">
+        <label for="landing-hero-subtitle">Hero subtitle</label>
+        <textarea id="landing-hero-subtitle" formControlName="heroSubtitle"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="landing-hero-note">Hero note</label>
+        <textarea id="landing-hero-note" formControlName="heroNote"></textarea>
+      </div>
+
+      <div class="stack-sm" formArrayName="badges">
+        <div class="array-header">
+          <h4>Landing badges</h4>
+          <button class="btn btn-secondary" type="button" (click)="addLandingBadge()">Add badge</button>
+        </div>
+
+        @for (control of landingBadges().controls; track $index; let i = $index) {
+          <div class="array-row">
+            <input [formControlName]="i" type="text" />
+            <button class="btn btn-ghost" type="button" (click)="removeArrayItem(landingBadges(), i)">Remove</button>
+          </div>
+        }
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="landing-contact-title">Contact title</label>
+          <input id="landing-contact-title" type="text" formControlName="contactTitle" />
+        </div>
+        <div class="field">
+          <label for="landing-contact-best-for">Contact best for</label>
+          <input id="landing-contact-best-for" type="text" formControlName="contactBestFor" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="landing-contact-text">Contact text</label>
+        <textarea id="landing-contact-text" formControlName="contactText"></textarea>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="landing-inquiry-title">Inquiry title</label>
+          <input id="landing-inquiry-title" type="text" formControlName="inquiryTitle" />
+        </div>
+        <div class="field">
+          <label for="landing-inquiry-text">Inquiry text</label>
+          <textarea id="landing-inquiry-text" formControlName="inquiryText"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="schoolShowcase">
+      <div class="stack-sm">
+        <p class="eyebrow">School showcase</p>
+        <h3>Hero and closing copy</h3>
+      </div>
+
+      <div class="field">
+        <label for="showcase-title">Hero title</label>
+        <input id="showcase-title" type="text" formControlName="heroTitle" />
+      </div>
+
+      <div class="field">
+        <label for="showcase-text">Hero text</label>
+        <textarea id="showcase-text" formControlName="heroText"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="showcase-note">Hero note</label>
+        <textarea id="showcase-note" formControlName="heroNote"></textarea>
+      </div>
+
+      <div class="stack-sm" formArrayName="heroBadges">
+        <div class="array-header">
+          <h4>Showcase badges</h4>
+          <button class="btn btn-secondary" type="button" (click)="addShowcaseBadge()">Add badge</button>
+        </div>
+
+        @for (control of showcaseBadges().controls; track $index; let i = $index) {
+          <div class="array-row">
+            <input [formControlName]="i" type="text" />
+            <button class="btn btn-ghost" type="button" (click)="removeArrayItem(showcaseBadges(), i)">Remove</button>
+          </div>
+        }
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="showcase-standout-title">Standout title</label>
+          <input id="showcase-standout-title" type="text" formControlName="standoutTitle" />
+        </div>
+        <div class="field">
+          <label for="showcase-fit-title">Fit title</label>
+          <input id="showcase-fit-title" type="text" formControlName="fitTitle" />
+        </div>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="showcase-standout-text">Standout text</label>
+          <textarea id="showcase-standout-text" formControlName="standoutText"></textarea>
+        </div>
+        <div class="field">
+          <label for="showcase-fit-text">Fit text</label>
+          <textarea id="showcase-fit-text" formControlName="fitText"></textarea>
+        </div>
+      </div>
+
+      <div class="field-grid two-up">
+        <div class="field">
+          <label for="showcase-contact-title">Contact title</label>
+          <input id="showcase-contact-title" type="text" formControlName="contactTitle" />
+        </div>
+        <div class="field">
+          <label for="showcase-contact-text">Contact text</label>
+          <textarea id="showcase-contact-text" formControlName="contactText"></textarea>
+        </div>
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="schoolShowcase">
+      <div class="array-header">
+        <div class="stack-sm">
+          <p class="eyebrow">Feature cards</p>
+          <h3>Core features</h3>
+        </div>
+        <button class="btn btn-secondary" type="button" (click)="addFeatureCard()">Add feature</button>
+      </div>
+
+      <div class="stack-lg" formArrayName="featureCards">
+        @for (group of featureCards().controls; track $index; let i = $index) {
+          <div class="nested-card stack-lg" [formGroupName]="i">
+            <div class="array-header">
+              <h4>Feature {{ i + 1 }}</h4>
+              <button class="btn btn-ghost" type="button" (click)="removeArrayItem(featureCards(), i)">Remove</button>
+            </div>
+            <div class="field">
+              <label>Title</label>
+              <input type="text" formControlName="title" />
+            </div>
+            <div class="field">
+              <label>Body</label>
+              <textarea formControlName="body"></textarea>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="schoolShowcase">
+      <div class="array-header">
+        <div class="stack-sm">
+          <p class="eyebrow">Module cards</p>
+          <h3>User roles and modules</h3>
+        </div>
+        <button class="btn btn-secondary" type="button" (click)="addModuleCard()">Add module</button>
+      </div>
+
+      <div class="stack-lg" formArrayName="modules">
+        @for (group of moduleCards().controls; track $index; let i = $index) {
+          <div class="nested-card stack-lg" [formGroupName]="i">
+            <div class="array-header">
+              <h4>Module {{ i + 1 }}</h4>
+              <button class="btn btn-ghost" type="button" (click)="removeArrayItem(moduleCards(), i)">Remove</button>
+            </div>
+            <div class="field">
+              <label>Title</label>
+              <input type="text" formControlName="title" />
+            </div>
+            <div class="field">
+              <label>Body</label>
+              <textarea formControlName="body"></textarea>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="schoolShowcase">
+      <div class="array-header">
+        <div class="stack-sm">
+          <p class="eyebrow">School cards</p>
+          <h3>Partner school list</h3>
+        </div>
+        <button class="btn btn-secondary" type="button" (click)="addSchoolCard()">Add school</button>
+      </div>
+
+      <p class="helper-text">For now, keep logos inside <code>src/assets/schools/</code> or <code>src/assets/uploads/</code> and reference them by relative path like <code>assets/schools/school-1.svg</code>.</p>
+
+      <div class="stack-lg" formArrayName="schools">
+        @for (group of schoolCards().controls; track $index; let i = $index) {
+          <div class="nested-card stack-lg" [formGroupName]="i">
+            <div class="array-header">
+              <h4>School {{ i + 1 }}</h4>
+              <button class="btn btn-ghost" type="button" (click)="removeArrayItem(schoolCards(), i)">Remove</button>
+            </div>
+            <div class="field-grid two-up">
+              <div class="field">
+                <label>Name</label>
+                <input type="text" formControlName="name" />
+              </div>
+              <div class="field">
+                <label>Logo path</label>
+                <input type="text" formControlName="logo" />
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg" formGroupName="schoolShowcase">
+      <div class="array-header">
+        <div class="stack-sm">
+          <p class="eyebrow">Security cards</p>
+          <h3>Security and reliability section</h3>
+        </div>
+        <button class="btn btn-secondary" type="button" (click)="addSecurityCard()">Add item</button>
+      </div>
+
+      <div class="stack-lg" formArrayName="securityCards">
+        @for (group of securityCards().controls; track $index; let i = $index) {
+          <div class="nested-card stack-lg" [formGroupName]="i">
+            <div class="array-header">
+              <h4>Security item {{ i + 1 }}</h4>
+              <button class="btn btn-ghost" type="button" (click)="removeArrayItem(securityCards(), i)">Remove</button>
+            </div>
+            <div class="field">
+              <label>Title</label>
+              <input type="text" formControlName="title" />
+            </div>
+            <div class="field">
+              <label>Body</label>
+              <textarea formControlName="body"></textarea>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  </form>
+</section>

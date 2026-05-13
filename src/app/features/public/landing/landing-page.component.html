@@ -1,0 +1,217 @@
+<div class="page-shell">
+  <alm-public-header [links]="headerLinks" [routeBase]="['/']" />
+
+  <main>
+    <section id="home" class="section section-spacious" almFadeInOnScroll>
+      <div class="hero-grid">
+        <article class="surface-card panel stack-lg hero-copy">
+          <div class="stack-sm">
+            <p class="eyebrow">ALMIRENE DX</p>
+            <h1 class="hero-title">{{ settings().landing.heroTitle }}</h1>
+            <p class="lede">{{ settings().landing.heroSubtitle }}</p>
+          </div>
+
+          <div class="chip-row">
+            @for (badge of settings().landing.badges; track badge) {
+              <span class="chip">{{ badge }}</span>
+            }
+          </div>
+
+          <p class="body-copy">{{ settings().landing.heroNote }}</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#products">Explore products</a>
+            <a class="btn btn-secondary" href="#contact">Contact us</a>
+          </div>
+        </article>
+
+        <aside class="surface-card panel stack-lg hero-brand-card">
+          <div class="logo-frame">
+            <img class="brand-logo" src="assets/brand/logo-stack-dark.png" alt="ALMIRENE DX brand mark" />
+          </div>
+
+          <div class="stack-sm">
+            <p class="eyebrow">Motto</p>
+            <p class="quote-text">“{{ settings().brand.motto }}”</p>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="grid feature-list">
+            <div class="feature-list-item">
+              <span class="feature-index">01</span>
+              <div>
+                <h3>Client-first delivery</h3>
+                <p class="body-copy">Purpose-built SaaS and customized platforms aligned with actual operating processes.</p>
+              </div>
+            </div>
+            <div class="feature-list-item">
+              <span class="feature-index">02</span>
+              <div>
+                <h3>Mobile-first implementation</h3>
+                <p class="body-copy">Layouts are optimized for smaller screens first, then scaled for larger viewports.</p>
+              </div>
+            </div>
+            <div class="feature-list-item">
+              <span class="feature-index">03</span>
+              <div>
+                <h3>Cloud-ready architecture</h3>
+                <p class="body-copy">Built to transition cleanly into Azure-hosted APIs, SQL, and storage services.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-spacious" almFadeInOnScroll>
+      <div class="grid-2">
+        <article class="surface-card panel stack-sm">
+          <p class="eyebrow">Mission</p>
+          <h2>Build systems that feel intuitive from day one.</h2>
+          <p class="body-copy">{{ settings().brand.mission }}</p>
+        </article>
+
+        <article class="surface-card panel stack-sm">
+          <p class="eyebrow">Vision</p>
+          <h2>Make technology simple, seamless, and meaningful.</h2>
+          <p class="body-copy">{{ settings().brand.vision }}</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="section section-spacious stack-lg" almFadeInOnScroll>
+      <div class="stack-sm section-copy">
+        <p class="eyebrow">Products</p>
+        <h2>Existing and upcoming solutions</h2>
+        <p class="body-copy">These cards are now driven by the internal <strong>Our SaaS</strong> module so the same catalog can be reused inside Client Management.</p>
+      </div>
+
+      <div class="grid product-grid">
+        @for (product of saasOfferings(); track product.id) {
+          <article class="surface-card panel stack-sm product-card">
+            <div class="product-topline">
+              <h3>{{ product.name }}</h3>
+              <span class="status-pill status-new">{{ product.status }}</span>
+            </div>
+            <p class="product-highlight">{{ product.highlight }}</p>
+            <p class="body-copy">{{ product.description }}</p>
+
+            @if (product.route) {
+              <a class="btn btn-secondary" [routerLink]="product.route">{{ product.ctaLabel }}</a>
+            } @else {
+              <button class="btn btn-ghost" type="button" disabled>{{ product.ctaLabel }}</button>
+            }
+          </article>
+        } @empty {
+          <div class="empty-state surface-card panel">
+            <p>No public SaaS cards are enabled yet.</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="contact" class="section section-spacious" almFadeInOnScroll>
+      <div class="surface-card panel stack-lg contact-shell">
+        <div class="stack-sm">
+          <p class="eyebrow">Contact us</p>
+          <h2>{{ settings().landing.contactTitle }}</h2>
+          <p class="body-copy">{{ settings().landing.contactText }}</p>
+        </div>
+
+        <div class="grid contact-grid">
+          <article class="surface-card panel stack-sm inner-card">
+            <h3>Email</h3>
+            <a class="contact-link" [href]="'mailto:' + settings().brand.email">{{ settings().brand.email }}</a>
+          </article>
+
+          <article class="surface-card panel stack-sm inner-card">
+            <h3>Business hours</h3>
+            <p class="body-copy">{{ settings().brand.businessHours }}</p>
+          </article>
+
+          <article class="surface-card panel stack-sm inner-card">
+            <h3>Best for</h3>
+            <p class="body-copy">{{ settings().landing.contactBestFor }}</p>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" [href]="'mailto:' + settings().brand.email">Contact product team</a>
+          <a class="btn btn-secondary" href="#inquire">Need something custom?</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquire" class="section section-spacious" almFadeInOnScroll>
+      <div class="grid-2 inquiry-grid">
+        <article class="surface-card panel stack-lg">
+          <div class="stack-sm">
+            <p class="eyebrow">Inquire</p>
+            <h2>{{ settings().landing.inquiryTitle }}</h2>
+            <p class="body-copy">{{ settings().landing.inquiryText }}</p>
+          </div>
+
+          <div class="stack-sm checklist">
+            <div class="check-item">Describe the workflow you want to improve.</div>
+            <div class="check-item">Tell us who will use the system every day.</div>
+            <div class="check-item">Mention whether you need SaaS or fully customized implementation.</div>
+          </div>
+        </article>
+
+        <article class="surface-card panel">
+          <form class="stack-lg" [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()" novalidate>
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="landing-name">Name</label>
+                <input id="landing-name" type="text" formControlName="name" placeholder="Your full name" />
+              </div>
+
+              <div class="field">
+                <label for="landing-email">Email</label>
+                <input id="landing-email" type="email" formControlName="email" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="landing-organization">Organization</label>
+                <input id="landing-organization" type="text" formControlName="organization" placeholder="School or company name" />
+              </div>
+
+              <div class="field">
+                <label for="landing-phone">Phone</label>
+                <input id="landing-phone" type="text" formControlName="phone" placeholder="Optional contact number" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="landing-type">Inquiry type</label>
+              <select id="landing-type" formControlName="inquiryType">
+                <option value="custom">Customized SaaS / system</option>
+                <option value="product">Existing product</option>
+                <option value="demo">Request a demo</option>
+                <option value="general">General inquiry</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="landing-message">Solution details</label>
+              <textarea id="landing-message" formControlName="message" placeholder="Tell us what you need, the users involved, and your goals."></textarea>
+            </div>
+
+            @if (submissionMessage()) {
+              <p class="success-message">{{ submissionMessage() }}</p>
+            }
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">Send inquiry</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <alm-public-footer />
+</div>

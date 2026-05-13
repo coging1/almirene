@@ -1,0 +1,189 @@
+<section class="stack-lg">
+  <div class="stack-sm">
+    <p class="eyebrow">Overview</p>
+    <h2>Business and delivery snapshot</h2>
+    <p class="body-copy">This dashboard is development-mode and backed by browser storage for now. It is structured so the same UI can later connect to an API backed by Azure SQL.</p>
+  </div>
+
+  <div class="grid-4">
+    <article class="surface-card metric-card">
+      <span class="metric-label">Total income</span>
+      <strong class="metric-value">{{ totalIncome() | currency:'PHP':'symbol':'1.0-0' }}</strong>
+      <span class="helper-text">Tracked in Finance, including synced paid billing lines</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Total expenses</span>
+      <strong class="metric-value">{{ totalExpenses() | currency:'PHP':'symbol':'1.0-0' }}</strong>
+      <span class="helper-text">Operations and tooling costs</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Net position</span>
+      <strong class="metric-value">{{ netTotal() | currency:'PHP':'symbol':'1.0-0' }}</strong>
+      <span class="helper-text">Income minus expenses</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Action items</span>
+      <strong class="metric-value">{{ openTickets() + newInquiries() }}</strong>
+      <span class="helper-text">{{ openTickets() }} open tickets · {{ newInquiries() }} new inquiries</span>
+    </article>
+  </div>
+
+  <div class="grid-4">
+    <article class="surface-card metric-card">
+      <span class="metric-label">Client entries</span>
+      <strong class="metric-value">{{ totalClients() }}</strong>
+      <span class="helper-text">Managed client/SaaS subscription records</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Latest paid</span>
+      <strong class="metric-value">{{ paidClientBillings() }}</strong>
+      <span class="helper-text">Contributing {{ syncedClientIncome() | currency:'PHP':'symbol':'1.0-0' }} to Finance</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Latest unpaid</span>
+      <strong class="metric-value">{{ unpaidClientBillings() }}</strong>
+      <span class="helper-text">Pending follow-up from Client Management</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Campus unlocks</span>
+      <strong class="metric-value">{{ campusUnlocks() }}</strong>
+      <span class="helper-text">School campuses currently enabled</span>
+    </article>
+  </div>
+
+  <div class="grid dashboard-grid">
+    <article class="surface-card panel stack-lg">
+      <div class="stack-sm">
+        <p class="eyebrow">Finance trend</p>
+        <h3>Income vs expenses</h3>
+      </div>
+
+      @if (monthlyTrend().length) {
+        <div class="trend-list">
+          @for (entry of monthlyTrend(); track entry.label) {
+            <div class="trend-row">
+              <div class="trend-copy">
+                <strong>{{ entry.label }}</strong>
+                <span class="helper-text">Income {{ entry.income | currency:'PHP':'symbol':'1.0-0' }} · Expense {{ entry.expense | currency:'PHP':'symbol':'1.0-0' }}</span>
+              </div>
+              <div class="trend-bars">
+                <div class="trend-bar"><span class="trend-fill income" [style.width.%]="percentageWidth(entry.income)"></span></div>
+                <div class="trend-bar"><span class="trend-fill expense" [style.width.%]="percentageWidth(entry.expense)"></span></div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>No finance records available yet.</p>
+        </div>
+      }
+    </article>
+
+    <article class="surface-card panel stack-lg">
+      <div class="stack-sm">
+        <p class="eyebrow">Recent finance entries</p>
+        <h3>Latest recorded transactions</h3>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Client</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of recentFinance(); track record.id) {
+              <tr>
+                <td>{{ record.transactionDate | date:'mediumDate' }}</td>
+                <td><span class="status-pill status-new">{{ record.type }}</span></td>
+                <td>{{ record.clientName }}</td>
+                <td>{{ record.description }}</td>
+                <td>{{ record.amount | currency:'PHP':'symbol':'1.0-0' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid dashboard-grid">
+    <article class="surface-card panel stack-lg">
+      <div class="stack-sm">
+        <p class="eyebrow">Client portfolio</p>
+        <h3>Latest released client entries</h3>
+      </div>
+
+      <div class="stack-sm">
+        @for (entry of recentClients(); track entry.client.id) {
+          <div class="list-item">
+            <div class="stack-sm list-copy">
+              <strong>{{ entry.client.clientName }}</strong>
+              <p class="body-copy">
+                {{ clientStore.saasLabel(entry.client.saasProductId) }} · release {{ entry.client.releaseDate | date:'mediumDate' }}
+                @if (entry.latestBilling) {
+                  · due {{ entry.latestBilling.dueDate | date:'mediumDate' }}
+                } @else {
+                  · no billing lines yet
+                }
+              </p>
+            </div>
+            <span [class]="paymentClass(entry.latestBilling?.paymentStatus)">{{ paymentLabel(entry.latestBilling?.paymentStatus) }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="surface-card panel stack-lg">
+      <div class="stack-sm">
+        <p class="eyebrow">Support queue</p>
+        <h3>Latest tickets</h3>
+      </div>
+
+      <div class="stack-sm">
+        @for (ticket of recentTickets(); track ticket.id) {
+          <div class="list-item">
+            <div class="stack-sm list-copy">
+              <strong>{{ ticket.ticketNo }} · {{ ticket.subject }}</strong>
+              <p class="body-copy">{{ ticket.clientName }} · {{ ticket.owner }} · {{ ticket.openedAt | date:'medium' }}</p>
+            </div>
+            <span [class]="statusClass(ticket.status)">{{ ticket.status }}</span>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+
+  <div class="grid dashboard-grid">
+    <article class="surface-card panel stack-lg">
+      <div class="stack-sm">
+        <p class="eyebrow">Inquiry queue</p>
+        <h3>Newest inquiries</h3>
+      </div>
+
+      <div class="stack-sm">
+        @for (inquiry of recentInquiries(); track inquiry.id) {
+          <div class="list-item">
+            <div class="stack-sm list-copy">
+              <strong>{{ inquiry.name }} · {{ inquiry.organization || 'No organization' }}</strong>
+              <p class="body-copy">{{ inquiry.sourcePage }} · {{ inquiry.email }} · {{ inquiry.submittedAt | date:'medium' }}</p>
+            </div>
+            <span [class]="statusClass(inquiry.status)">{{ inquiry.status }}</span>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+</section>

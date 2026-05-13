@@ -1,0 +1,55 @@
+<div class="internal-shell">
+  <div class="mobile-backdrop" [class.open]="menuOpen()" (click)="closeMenu()"></div>
+
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <div class="sidebar-top stack-lg">
+      <div class="brand-wrap stack-sm">
+        <img class="brand-logo" src="assets/brand/logo-horizontal-dark.png" alt="ALMIRENE DX" />
+        <div class="chip-row">
+          <span class="chip">Internal portal</span>
+          <span class="chip">{{ environmentName }}</span>
+        </div>
+      </div>
+
+      <nav class="nav-stack" aria-label="Internal navigation">
+        @for (item of navItems; track item.route) {
+          <a
+            class="nav-link"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            <span class="nav-label">{{ item.label }}</span>
+            <span class="nav-caption">{{ item.caption }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+
+    <button type="button" class="btn btn-secondary sidebar-action" (click)="logout()">
+      Sign out
+    </button>
+  </aside>
+
+  <div class="content-shell">
+    <header class="topbar surface-card">
+      <button type="button" class="menu-toggle" (click)="toggleMenu()">Menu</button>
+
+      <div class="stack-sm topbar-copy">
+        <p class="eyebrow">ALMIRENE DX workspace</p>
+        <h1>Internal management portal</h1>
+      </div>
+
+      <div class="user-pill">
+        <span class="eyebrow">Signed in</span>
+        <strong>{{ currentUser() }}</strong>
+      </div>
+    </header>
+
+    <main class="page-area">
+      <router-outlet />
+    </main>
+
+    <alm-public-footer class="shell-footer" [compact]="true" />
+  </div>
+</div>

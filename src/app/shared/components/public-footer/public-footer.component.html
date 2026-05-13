@@ -1,0 +1,56 @@
+<footer class="site-footer" [class.compact]="compact()">
+  <div class="section">
+    <div class="footer-shell surface-card" [class.compact]="compact()">
+      <div class="brand-block stack-sm">
+        <img class="brand-logo" src="assets/brand/logo-horizontal-with-motto.png" alt="ALMIRENE DX" />
+
+        @if (compact()) {
+          <p class="body-copy">Universal appearance control for the ALMIRENE DX public pages and internal workspace.</p>
+        } @else {
+          <p class="body-copy">{{ settings().brand.motto }}</p>
+        }
+
+        <p class="helper-text">© {{ currentYear }} {{ settings().brand.companyName }}. All rights reserved.</p>
+      </div>
+
+      @if (!compact()) {
+        <div class="stack-sm meta-block">
+          <p class="eyebrow">Contact</p>
+          <a [href]="'mailto:' + settings().brand.email">{{ settings().brand.email }}</a>
+          <p class="helper-text">{{ settings().brand.businessHours }}</p>
+        </div>
+
+        <div class="stack-sm meta-block">
+          <p class="eyebrow">Socials</p>
+          <a [href]="settings().brand.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a [href]="settings().brand.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      }
+
+      <div class="theme-block stack-sm" [class.theme-block-full]="!compact()">
+        <p class="eyebrow">Appearance</p>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          [attr.aria-pressed]="isDark()"
+          [attr.aria-label]="isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+          (click)="toggleTheme()"
+        >
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+
+          <span class="toggle-copy">
+            <strong>{{ isDark() ? 'Dark frosted glass' : 'Light frosted glass' }}</strong>
+            <span class="helper-text">
+              {{ compact()
+                ? 'Saved across public pages and the internal portal.'
+                : 'Use the universal theme toggle to switch the whole system appearance.' }}
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>

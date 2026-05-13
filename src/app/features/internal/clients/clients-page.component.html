@@ -1,0 +1,430 @@
+<section class="stack-lg">
+  <div class="page-head">
+    <div class="stack-sm">
+      <p class="eyebrow">Client management</p>
+      <h2>Client subscriptions, billing lines, and campus access</h2>
+      <p class="body-copy">
+        Each row now represents one client and one SaaS subscription. If the same organization avails
+        multiple ALMIRENE DX systems, create a separate client entry for each SaaS so billing,
+        campuses, and future subscription APIs stay cleanly mapped.
+      </p>
+    </div>
+
+    <div class="btn-row page-actions">
+      <button class="btn btn-primary" type="button" (click)="openAddModal()">Add client</button>
+    </div>
+  </div>
+
+  @if (message()) {
+    <p class="success-message">{{ message() }}</p>
+  }
+
+  <div class="grid-4">
+    <article class="surface-card metric-card">
+      <span class="metric-label">Client entries</span>
+      <strong class="metric-value">{{ clientStore.totalClients() }}</strong>
+      <span class="helper-text">Each entry maps to one client and one SaaS</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Latest paid</span>
+      <strong class="metric-value">{{ clientStore.paidCount() }}</strong>
+      <span class="helper-text">Based on the latest billing line per client entry</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Latest unpaid</span>
+      <strong class="metric-value">{{ clientStore.unpaidCount() }}</strong>
+      <span class="helper-text">Update payment status from the billing table</span>
+    </article>
+
+    <article class="surface-card metric-card">
+      <span class="metric-label">Campus unlocks</span>
+      <strong class="metric-value">{{ clientStore.campusUnlocks() }}</strong>
+      <span class="helper-text">Editable only from the client add/edit modal</span>
+    </article>
+  </div>
+
+  <article class="surface-card panel stack-lg">
+    <div class="toolbar-row">
+      <div class="field filter-field">
+        <label for="saas-filter">Filter by SaaS availed</label>
+        <select id="saas-filter" [value]="activeFilter()" (change)="setFilter($any($event.target).value)">
+          <option value="all">All SaaS products</option>
+          @for (option of saasOptions(); track option.id) {
+            <option [value]="option.id">{{ option.name }}</option>
+          }
+        </select>
+      </div>
+
+      <p class="helper-text toolbar-note">
+        Use <strong>Bill</strong> to manage billing lines, due dates, campus billing coverage, and
+        payment status per client entry.
+      </p>
+    </div>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>SaaS availed</th>
+            <th>System link</th>
+            <th>Campus unlocks</th>
+            <th>Release</th>
+            <th>Billing preference</th>
+            <th>Latest billing</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of filteredClientRows(); track row.client.id) {
+            <tr>
+              <td>
+                <strong>{{ row.client.clientName }}</strong>
+                <div class="helper-text">{{ row.client.contactPerson }} · {{ row.client.contactEmail }}</div>
+                <div class="helper-text">{{ row.client.contactPhone }}</div>
+              </td>
+
+              <td>
+                <span class="chip chip-small">{{ clientStore.saasLabel(row.client.saasProductId) }}</span>
+              </td>
+
+              <td>
+                <a class="link-pill" [href]="row.client.systemLink" target="_blank" rel="noreferrer">
+                  Open system
+                </a>
+              </td>
+
+              <td>
+                @if (clientStore.isSchoolClient(row.client)) {
+                  <strong>{{ row.client.campusCount }}</strong>
+                  <div class="helper-text">{{ campusSummary(row.client) }}</div>
+                } @else {
+                  <span class="helper-text">Not applicable</span>
+                }
+              </td>
+
+              <td>
+                <strong>{{ row.client.releaseDate | date:'mediumDate' }}</strong>
+                <div class="helper-text">Release date</div>
+              </td>
+
+              <td>
+                <strong>{{ clientStore.billingCycleLabel(row.client.billingPreference) }}</strong>
+                <div class="helper-text">Preferred client schedule</div>
+              </td>
+
+              <td>
+                @if (row.latestBilling; as billing) {
+                  <span [class]="paymentClass(billing.paymentStatus)">{{ paymentLabel(billing.paymentStatus) }}</span>
+                  <div class="helper-text">{{ billing.amount | currency:'PHP':'symbol':'1.0-0' }} · due {{ billing.dueDate | date:'mediumDate' }}</div>
+                  <div class="helper-text">{{ billing.invoiceReference }} · {{ row.billingCount }} billing line(s)</div>
+                } @else {
+                  <span class="status-pill status-new">no billing</span>
+                  <div class="helper-text">Create a billing line from the Bill action.</div>
+                }
+              </td>
+
+              <td>
+                <div class="btn-row compact-actions">
+                  <button class="btn btn-secondary btn-inline" type="button" (click)="openBillingModal(row.client)">
+                    Bill
+                  </button>
+                  <button class="btn btn-ghost btn-inline" type="button" (click)="openEditModal(row.client)">
+                    Edit
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <p>No clients match the selected SaaS filter yet.</p>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<alm-shared-modal
+  [open]="clientModalOpen()"
+  [title]="editingClientId() ? 'Edit client entry' : 'Add client entry'"
+  description="Each entry should map to one client and one SaaS. Billing lines are managed separately from the Bill action."
+  (closed)="closeClientModal()"
+>
+  <form class="stack-lg" [formGroup]="clientForm" (ngSubmit)="submitClient()" novalidate>
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="client-name">Client / organization</label>
+        <input id="client-name" type="text" formControlName="clientName" placeholder="School or organization name" />
+      </div>
+
+      <div class="field">
+        <label for="client-contact-person">Primary contact person</label>
+        <input id="client-contact-person" type="text" formControlName="contactPerson" placeholder="Primary stakeholder" />
+      </div>
+    </div>
+
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="client-contact-email">Contact email</label>
+        <input id="client-contact-email" type="email" formControlName="contactEmail" placeholder="contact@example.com" />
+      </div>
+
+      <div class="field">
+        <label for="client-contact-phone">Contact phone</label>
+        <input id="client-contact-phone" type="text" formControlName="contactPhone" placeholder="+63 9xx xxx xxxx" />
+      </div>
+    </div>
+
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="client-saas">SaaS availed</label>
+        <select id="client-saas" formControlName="saasProductId" (change)="handleSaasChange()">
+          @for (option of saasOptions(); track option.id) {
+            <option [value]="option.id">{{ option.name }}</option>
+          }
+        </select>
+        <p class="helper-text">Selections here come from the internal <strong>Our SaaS</strong> module.</p>
+      </div>
+
+      <div class="field">
+        <label for="client-billing-preference">Billing preference</label>
+        <select id="client-billing-preference" formControlName="billingPreference">
+          @for (cycle of billingCycles; track cycle.value) {
+            <option [value]="cycle.value">{{ cycle.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="client-link">System link</label>
+        <input id="client-link" type="url" formControlName="systemLink" placeholder="https://client-system.example.com" />
+      </div>
+
+      <div class="field">
+        <label for="client-release-date">Release date</label>
+        <input id="client-release-date" type="date" formControlName="releaseDate" />
+      </div>
+    </div>
+
+    <div class="field-grid two-up">
+      <div class="field">
+        <label for="client-campus-count">Campus unlocks</label>
+        <input id="client-campus-count" type="number" formControlName="campusCount" min="0" />
+        <p class="helper-text">
+          @if (schoolProductSelected()) {
+            Set how many campuses are unlocked for this School Management subscription.
+          } @else {
+            Campus unlocks apply only to the School Management System.
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="client-campus-names">Campus names</label>
+        <textarea id="client-campus-names" formControlName="campusNamesText" placeholder="One campus name per line"></textarea>
+        <p class="helper-text">These names are used later in billing selection for School Management.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="client-notes">Internal notes</label>
+      <textarea id="client-notes" formControlName="notes" placeholder="Implementation notes, release reminders, or subscription context"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" type="button" (click)="closeClientModal()">Cancel</button>
+      <button class="btn btn-primary" type="submit">
+        {{ editingClientId() ? 'Save changes' : 'Add client' }}
+      </button>
+    </div>
+  </form>
+</alm-shared-modal>
+
+<alm-shared-modal
+  [open]="billingsModalOpen()"
+  [title]="billingModalTitle()"
+  description="Manage billing lines, payment status, release dates, due dates, and campus selection for this client entry."
+  (closed)="closeBillingModal()"
+>
+  @if (activeBillingClient(); as client) {
+    <div class="stack-lg">
+      <article class="surface-card panel stack-lg billing-summary-card">
+        <div class="grid-2 billing-summary-grid">
+          <div class="stack-sm">
+            <span class="metric-label">Client</span>
+            <strong>{{ client.clientName }}</strong>
+            <span class="helper-text">{{ clientStore.saasLabel(client.saasProductId) }}</span>
+          </div>
+          <div class="stack-sm">
+            <span class="metric-label">Billing preference</span>
+            <strong>{{ clientStore.billingCycleLabel(client.billingPreference) }}</strong>
+            <span class="helper-text">Release {{ client.releaseDate | date:'mediumDate' }}</span>
+          </div>
+        </div>
+
+        <div class="grid-2 billing-summary-grid">
+          <div class="stack-sm">
+            <span class="metric-label">System link</span>
+            <a class="link-pill" [href]="client.systemLink" target="_blank" rel="noreferrer">Open system</a>
+          </div>
+          <div class="stack-sm">
+            <span class="metric-label">Campus coverage</span>
+            <span class="helper-text">{{ campusSummary(client) }}</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" (click)="openBillingForm()">Add billing line</button>
+          @if (billingFormOpen()) {
+            <button class="btn btn-secondary" type="button" (click)="closeBillingForm()">Hide form</button>
+          }
+        </div>
+      </article>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Released</th>
+              <th>Due date</th>
+              <th>Amount</th>
+              <th>Schedule</th>
+              <th>Campus billed</th>
+              <th>Invoice / reference</th>
+              <th>Payment</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (billing of activeBillingLines(); track billing.id) {
+              <tr>
+                <td>{{ billing.releasedOn | date:'mediumDate' }}</td>
+                <td>{{ billing.dueDate | date:'mediumDate' }}</td>
+                <td>{{ billing.amount | currency:'PHP':'symbol':'1.0-0' }}</td>
+                <td>{{ clientStore.billingCycleLabel(billing.billingCycle) }}</td>
+                <td>
+                  @if (billing.billedCampuses.length) {
+                    {{ billing.billedCampuses.join(', ') }}
+                  } @else {
+                    <span class="helper-text">Not applicable</span>
+                  }
+                </td>
+                <td>{{ billing.invoiceReference }}</td>
+                <td>
+                  <div class="stack-sm payment-cell">
+                    <span [class]="paymentClass(billing.paymentStatus)">{{ billing.paymentStatus }}</span>
+                    <select [value]="billing.paymentStatus" (change)="updateBillingStatus(billing.id, $any($event.target).value)">
+                      @for (paymentStatus of paymentStatuses; track paymentStatus) {
+                        <option [value]="paymentStatus">{{ paymentStatus }}</option>
+                      }
+                    </select>
+                  </div>
+                </td>
+                <td>{{ billing.notes || '—' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8">
+                  <div class="empty-state">
+                    <p>No billing lines yet for this client entry.</p>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (billingFormOpen()) {
+        <article class="surface-card panel stack-lg">
+          <div class="stack-sm">
+            <p class="eyebrow">Add billing line</p>
+            <h3>New client billing entry</h3>
+          </div>
+
+          <form class="stack-lg" [formGroup]="billingForm" (ngSubmit)="submitBilling()" novalidate>
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="billing-cycle">Billing schedule</label>
+                <select id="billing-cycle" formControlName="billingCycle">
+                  @for (cycle of billingCycles; track cycle.value) {
+                    <option [value]="cycle.value">{{ cycle.label }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="billing-amount">Amount</label>
+                <input id="billing-amount" type="number" formControlName="amount" min="1" />
+              </div>
+            </div>
+
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="billing-released-on">Released to client</label>
+                <input id="billing-released-on" type="date" formControlName="releasedOn" />
+              </div>
+              <div class="field">
+                <label for="billing-due-date">Due date</label>
+                <input id="billing-due-date" type="date" formControlName="dueDate" />
+              </div>
+            </div>
+
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="billing-status">Payment status</label>
+                <select id="billing-status" formControlName="paymentStatus">
+                  @for (paymentStatus of paymentStatuses; track paymentStatus) {
+                    <option [value]="paymentStatus">{{ paymentStatus }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="billing-reference">Invoice / reference</label>
+                <input id="billing-reference" type="text" formControlName="invoiceReference" placeholder="Invoice or billing reference" />
+              </div>
+            </div>
+
+            @if (activeBillingClientIsSchool()) {
+              <div class="field">
+                <span class="label">Campus billed</span>
+                <div class="selection-grid campus-grid">
+                  @for (campus of availableBillingCampuses(); track campus) {
+                    <label class="selection-tile">
+                      <input
+                        type="checkbox"
+                        [checked]="selectedBillingCampuses().includes(campus)"
+                        (change)="toggleBillingCampus(campus, $any($event.target).checked)"
+                      />
+                      <span>{{ campus }}</span>
+                    </label>
+                  }
+                </div>
+                <p class="helper-text">This selection is ready for the future campus list API from each school system.</p>
+              </div>
+            }
+
+            <div class="field">
+              <label for="billing-notes">Notes</label>
+              <textarea id="billing-notes" formControlName="notes" placeholder="Optional reminders for this billing line"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-secondary" type="button" (click)="closeBillingForm()">Cancel</button>
+              <button class="btn btn-primary" type="submit">Save billing line</button>
+            </div>
+          </form>
+        </article>
+      }
+    </div>
+  }
+</alm-shared-modal>

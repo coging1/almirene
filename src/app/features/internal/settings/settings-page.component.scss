@@ -1,0 +1,48 @@
+.sticky-actions {
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
+}
+
+.array-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.array-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.nested-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+}
+
+.toggle-field {
+  align-content: end;
+}
+
+.toggle-field input {
+  width: 1.2rem;
+  height: 1.2rem;
+  box-shadow: none;
+}
+
+.info-message {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: var(--neutral-bg);
+  color: var(--text);
+  font-weight: 700;
+}

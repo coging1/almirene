@@ -1,0 +1,112 @@
+.hero-copy,
+.hero-brand-card,
+.contact-shell,
+.inner-card,
+.product-card {
+  height: 100%;
+}
+
+.hero-brand-card {
+  background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+}
+
+.logo-frame {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border-radius: 1.25rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 2px)) saturate(150%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 2px)) saturate(150%);
+}
+
+.logo-frame img {
+  width: min(320px, 100%);
+}
+
+.quote-text {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.feature-list {
+  gap: 0.9rem;
+}
+
+.feature-list-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.feature-index {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.section-copy {
+  max-width: 48rem;
+}
+
+.product-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.product-topline {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-highlight {
+  font-weight: 700;
+}
+
+.contact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.contact-link {
+  font-size: 1.05rem;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.inquiry-grid {
+  align-items: stretch;
+}
+
+.checklist {
+  gap: 0.75rem;
+}
+
+.check-item {
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-muted);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  font-weight: 600;
+}
+
+.success-message {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+}

@@ -1,0 +1,332 @@
+<div class="page-shell school-page">
+  <alm-public-header [links]="headerLinks" [routeBase]="['/school-management-system']" />
+
+  <main>
+    <section id="overview" class="section section-spacious" almFadeInOnScroll>
+      <div class="showcase-hero">
+        <article class="surface-card panel stack-lg hero-story-card">
+          <div class="stack-sm">
+            <p class="eyebrow">School technology showcase</p>
+            <h1 class="hero-title">{{ settings().schoolShowcase.heroTitle }}</h1>
+            <p class="lede">{{ settings().schoolShowcase.heroText }}</p>
+          </div>
+
+          <div class="chip-row">
+            @for (badge of settings().schoolShowcase.heroBadges; track badge) {
+              <span class="chip">{{ badge }}</span>
+            }
+          </div>
+
+          <p class="body-copy">{{ settings().schoolShowcase.heroNote }}</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Request a demo</a>
+            <a class="btn btn-secondary" href="#modules">Explore modules</a>
+          </div>
+
+          <div class="academic-flow">
+            <div class="flow-step">
+              <span class="flow-index">01</span>
+              <div class="stack-sm">
+                <h3>Admissions to enrollment</h3>
+                <p class="body-copy">Reduce handoffs from first inquiry through document review, approvals, and student onboarding.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-index">02</span>
+              <div class="stack-sm">
+                <h3>Academic operations in sync</h3>
+                <p class="body-copy">Keep schedules, attendance, grading, notices, and balances aligned across school teams.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-index">03</span>
+              <div class="stack-sm">
+                <h3>Leadership visibility</h3>
+                <p class="body-copy">Support school heads and administrators with cleaner dashboards, drilldowns, and operational insight.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="surface-card panel stack-lg hero-campus-card">
+          <div class="stack-sm">
+            <p class="eyebrow">Campus operations board</p>
+            <h2>One workspace for academic, finance, and family communication</h2>
+            <p class="body-copy">A school-themed interface that keeps registrar, accounting, teachers, and leadership aligned.</p>
+          </div>
+
+          <div class="campus-stat-grid">
+            <article class="campus-stat">
+              <span class="metric-label">Departments aligned</span>
+              <strong class="campus-value">7</strong>
+              <span class="helper-text">Students, guardians, teachers, registrar, accounting, admin, and super admin</span>
+            </article>
+            <article class="campus-stat">
+              <span class="metric-label">Priority workflows</span>
+              <strong class="campus-value">6</strong>
+              <span class="helper-text">Admissions, records, billing, attendance, grading, and reporting</span>
+            </article>
+          </div>
+
+          <div class="operations-board">
+            <div class="operation-card operation-card-wide">
+              <span class="operation-label">Academic pulse</span>
+              <strong>Attendance, grades, schedules, and notices in one connected platform</strong>
+            </div>
+            <div class="operation-card">
+              <span class="operation-label">Registrar</span>
+              <p>Records, forms, enrollment status, and class assignment readiness.</p>
+            </div>
+            <div class="operation-card">
+              <span class="operation-label">Accounting</span>
+              <p>Balances, billing visibility, statements, and payment tracking.</p>
+            </div>
+            <div class="operation-card">
+              <span class="operation-label">Families</span>
+              <p>Updates, schedules, announcements, and payment reminders.</p>
+            </div>
+            <div class="operation-card">
+              <span class="operation-label">Leadership</span>
+              <p>Dashboards for operational status, exceptions, and school-wide trends.</p>
+            </div>
+          </div>
+
+          <div class="signal-strip">
+            <span>Enrollment approvals</span>
+            <span>Billing reminders</span>
+            <span>Attendance alerts</span>
+            <span>Parent updates</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-spacious" almFadeInOnScroll>
+      <div class="surface-card panel stack-lg school-journey-shell">
+        <div class="stack-sm section-copy">
+          <p class="eyebrow">School journey</p>
+          <h2>Structured for the full academic lifecycle</h2>
+          <p class="body-copy">The platform is shaped around the real flow private schools manage every term—from first inquiry to academic reporting.</p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-card">
+            <span class="journey-number">01</span>
+            <h3>Admissions</h3>
+            <p class="body-copy">Handle inquiries, assessments, and requirement completion with clearer status tracking.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-number">02</span>
+            <h3>Enrollment</h3>
+            <p class="body-copy">Move accepted students into registrar, class assignment, and billing preparation faster.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-number">03</span>
+            <h3>Academic term</h3>
+            <p class="body-copy">Support class management, grades, attendance, notices, and family visibility during the term.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-number">04</span>
+            <h3>Reporting</h3>
+            <p class="body-copy">Generate summaries, school-level visibility, and department dashboards with less manual work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-spacious stack-lg" almFadeInOnScroll>
+      <div class="stack-sm section-copy">
+        <p class="eyebrow">Core features</p>
+        <h2>Designed around actual school processes</h2>
+        <p class="body-copy">Every feature card below is editable from the internal Settings page.</p>
+      </div>
+
+      <div class="grid feature-grid">
+        @for (feature of settings().schoolShowcase.featureCards; track feature.title; let index = $index) {
+          <article class="surface-card panel stack-sm academic-feature-card">
+            <div class="card-kicker">
+              <span class="feature-number">{{ index + 1 < 10 ? '0' + (index + 1) : index + 1 }}</span>
+              <span class="eyebrow">Core capability</span>
+            </div>
+            <h3>{{ feature.title }}</h3>
+            <p class="body-copy">{{ feature.body }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section id="modules" class="section section-spacious stack-lg" almFadeInOnScroll>
+      <div class="module-shelf">
+        <article class="surface-card panel stack-lg module-intro-card">
+          <div class="stack-sm section-copy">
+            <p class="eyebrow">Role-based modules</p>
+            <h2>Every role sees the tools they need, not the clutter they do not</h2>
+            <p class="body-copy">Role-based access keeps each workspace focused while preserving security, accountability, and cleaner day-to-day operations.</p>
+          </div>
+
+          <div class="module-pill-row">
+            <span class="chip">Students</span>
+            <span class="chip">Guardians</span>
+            <span class="chip">Teachers</span>
+            <span class="chip">Registrar</span>
+            <span class="chip">Accounting</span>
+            <span class="chip">Admin</span>
+          </div>
+        </article>
+
+        <div class="grid module-grid">
+          @for (module of settings().schoolShowcase.modules; track module.title; let index = $index) {
+            <article class="surface-card panel stack-sm module-card">
+              <span class="module-index">{{ index + 1 < 10 ? '0' + (index + 1) : index + 1 }}</span>
+              <h3>{{ module.title }}</h3>
+              <p class="body-copy">{{ module.body }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="schools" class="section section-spacious stack-lg" almFadeInOnScroll>
+      <div class="stack-sm section-copy">
+        <p class="eyebrow">School-ready branding</p>
+        <h2>Prepared for private-school identities and campus-specific setups</h2>
+        <p class="body-copy">Partner cards below show how school branding can live in a consistent platform while preserving a clean ALMIRENE DX delivery standard.</p>
+      </div>
+
+      <div class="grid school-grid">
+        @for (school of settings().schoolShowcase.schools; track school.name) {
+          <article class="surface-card panel stack-sm school-card">
+            <span class="school-tag">Campus branding ready</span>
+            <div class="school-logo-wrap">
+              <img [src]="school.logo" [alt]="school.name + ' logo'" />
+            </div>
+            <h3>{{ school.name }}</h3>
+            <p class="body-copy">Logo, notices, labels, and school-specific content can be configured for each client deployment.</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section id="security" class="section section-spacious" almFadeInOnScroll>
+      <div class="grid security-layout">
+        <article class="surface-card panel stack-lg security-main-card">
+          <div class="stack-sm section-copy">
+            <p class="eyebrow">Security and reliability</p>
+            <h2>{{ settings().schoolShowcase.standoutTitle }}</h2>
+            <p class="body-copy">{{ settings().schoolShowcase.standoutText }}</p>
+          </div>
+
+          <div class="grid security-grid">
+            @for (card of settings().schoolShowcase.securityCards; track card.title) {
+              <article class="security-card">
+                <h3>{{ card.title }}</h3>
+                <p class="body-copy">{{ card.body }}</p>
+              </article>
+            }
+          </div>
+        </article>
+
+        <aside class="surface-card panel stack-lg fit-card">
+          <div class="stack-sm">
+            <p class="eyebrow">Private-school fit</p>
+            <h2>{{ settings().schoolShowcase.fitTitle }}</h2>
+            <p class="body-copy">{{ settings().schoolShowcase.fitText }}</p>
+          </div>
+
+          <div class="stack-sm standards-list">
+            <div class="standard-item">Environment-separated deployment paths for development, qat, and production.</div>
+            <div class="standard-item">Role-based access patterns for students, families, staff, and leadership use cases.</div>
+            <div class="standard-item">API-ready structure for Azure SQL, file storage, and operational observability.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-spacious" almFadeInOnScroll>
+      <div class="grid-2 contact-grid">
+        <article class="surface-card panel stack-lg outreach-card">
+          <div class="stack-sm">
+            <p class="eyebrow">Implementation conversation</p>
+            <h2>{{ settings().schoolShowcase.contactTitle }}</h2>
+            <p class="body-copy">{{ settings().schoolShowcase.contactText }}</p>
+          </div>
+
+          <div class="implementation-steps">
+            <div class="implementation-step">
+              <span class="step-count">01</span>
+              <div class="stack-sm">
+                <strong>Workflow discovery</strong>
+                <p class="body-copy">Review your admissions, registrar, finance, and academic workflows with your team.</p>
+              </div>
+            </div>
+            <div class="implementation-step">
+              <span class="step-count">02</span>
+              <div class="stack-sm">
+                <strong>Configuration and fit</strong>
+                <p class="body-copy">Map your modules, access levels, billing labels, and process-specific rules.</p>
+              </div>
+            </div>
+            <div class="implementation-step">
+              <span class="step-count">03</span>
+              <div class="stack-sm">
+                <strong>Rollout and adoption</strong>
+                <p class="body-copy">Support onboarding for administrators, teachers, and families with a cleaner handover plan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-sm highlight-list">
+            <div class="highlight-item">Enrollment and registrar workflows</div>
+            <div class="highlight-item">Billing, collection, and reporting visibility</div>
+            <div class="highlight-item">Mobile-first user experience for staff and families</div>
+          </div>
+        </article>
+
+        <article class="surface-card panel form-card">
+          <form class="stack-lg" [formGroup]="demoForm" (ngSubmit)="submitDemoInquiry()" novalidate>
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="demo-name">Name</label>
+                <input id="demo-name" type="text" formControlName="name" placeholder="Your full name" />
+              </div>
+
+              <div class="field">
+                <label for="demo-email">Email</label>
+                <input id="demo-email" type="email" formControlName="email" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="field-grid two-up">
+              <div class="field">
+                <label for="demo-organization">School / organization</label>
+                <input id="demo-organization" type="text" formControlName="organization" placeholder="School name" />
+              </div>
+
+              <div class="field">
+                <label for="demo-phone">Phone</label>
+                <input id="demo-phone" type="text" formControlName="phone" placeholder="Optional contact number" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="demo-message">What would you like to see in the demo?</label>
+              <textarea id="demo-message" formControlName="message" placeholder="Tell us your priority modules, number of users, or specific school workflow concerns."></textarea>
+            </div>
+
+            @if (submissionMessage()) {
+              <p class="success-message">{{ submissionMessage() }}</p>
+            }
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">Request demo</button>
+              <a class="btn btn-secondary" [href]="'mailto:' + settings().brand.email">Email ALMIRENE DX</a>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <alm-public-footer />
+</div>

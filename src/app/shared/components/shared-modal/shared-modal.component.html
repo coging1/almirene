@@ -1,0 +1,23 @@
+@if (open) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <section class="modal-card surface-card" role="dialog" aria-modal="true" [attr.aria-label]="title">
+      <header class="modal-header">
+        <div class="stack-sm">
+          <p class="eyebrow">Workspace modal</p>
+          <h3>{{ title }}</h3>
+          @if (description) {
+            <p class="body-copy">{{ description }}</p>
+          }
+        </div>
+
+        <button type="button" class="close-button" (click)="close()" aria-label="Close modal">
+          ×
+        </button>
+      </header>
+
+      <div class="modal-content">
+        <ng-content />
+      </div>
+    </section>
+  </div>
+}

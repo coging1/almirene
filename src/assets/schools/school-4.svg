@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-labelledby="title desc">
+  <title>Bright Oak School</title>
+  <desc>Placeholder logo for Bright Oak School</desc>
+  <rect width="320" height="200" rx="28" fill="#ffffff" stroke="#111111" stroke-width="8"/>
+  <circle cx="72" cy="100" r="44" fill="#111111"/>
+  <text x="72" y="114" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffffff" font-weight="700">BO</text>
+  <text x="138" y="92" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#111111" font-weight="700">Bright Oak School</text>
+  <text x="138" y="124" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#444444">Private school partner</text>
+</svg>

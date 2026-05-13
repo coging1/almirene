@@ -1,0 +1,31 @@
+<header class="public-header">
+  <div class="section">
+    <div class="header-shell surface-card">
+      <a class="brand" [routerLink]="['/']" aria-label="ALMIRENE DX home" (click)="closeMenu()">
+        <img class="brand-logo" src="assets/brand/logo-horizontal-dark.png" alt="ALMIRENE DX" />
+      </a>
+
+      <button
+        type="button"
+        class="menu-button"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Toggle navigation"
+        (click)="toggleMenu()"
+      >
+        {{ menuOpen() ? 'Close' : 'Menu' }}
+      </button>
+
+      <nav class="nav-links" [class.open]="menuOpen()" aria-label="Public navigation">
+        @for (link of links(); track link.fragment) {
+          <a
+            [routerLink]="routeBase()"
+            [fragment]="link.fragment"
+            (click)="closeMenu()"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+    </div>
+  </div>
+</header>

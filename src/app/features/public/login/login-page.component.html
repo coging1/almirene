@@ -1,0 +1,38 @@
+<div class="page-shell login-page">
+  <main class="login-shell">
+    <section class="login-card surface-card" almFadeInOnScroll>
+      <a class="brand-link" [routerLink]="['/']" aria-label="Back to ALMIRENE DX home">
+        <img class="brand-logo" src="assets/brand/logo-horizontal-dark.png" alt="ALMIRENE DX" />
+      </a>
+
+      <div class="stack-sm copy-block">
+        <p class="eyebrow">Internal users only</p>
+        <h1>ALMIRENE DX login</h1>
+        <p class="body-copy">This route is intentionally not linked from the public landing or showcase pages. Use it only for internal development access.</p>
+      </div>
+
+      <form class="stack-lg" [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" formControlName="email" placeholder="internal@almirenedx.com" />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" formControlName="password" placeholder="Enter your password" />
+        </div>
+
+        @if (errorMessage()) {
+          <p class="error-message">{{ errorMessage() }}</p>
+        }
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <a class="btn btn-secondary" [routerLink]="['/']">Back to public site</a>
+        </div>
+      </form>
+
+      <p class="helper-text">Production note: replace the mock login flow with a backend or identity-provider-based implementation before deployment.</p>
+    </section>
+  </main>
+</div>

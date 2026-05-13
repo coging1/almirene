@@ -1,0 +1,8 @@
+/dist
+/node_modules
+/.angular
+.angular/cache
+coverage
+.DS_Store
+*.log
+npm-debug.log*

@@ -1,0 +1,57 @@
+.dashboard-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.trend-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.trend-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trend-bars {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.trend-bar {
+  height: 0.8rem;
+  border-radius: 999px;
+  background: var(--progress-track);
+  overflow: hidden;
+}
+
+.trend-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.trend-fill.income {
+  background: var(--progress-income);
+}
+
+.trend-fill.expense {
+  background: var(--progress-expense);
+}
+
+.list-item {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--surface-highlight);
+  backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) - 4px)) saturate(145%);
+}
+
+.list-copy {
+  flex: 1;
+}
